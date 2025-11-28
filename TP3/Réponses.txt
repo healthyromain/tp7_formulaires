@@ -1,0 +1,50 @@
+// Pas besoin de modifier le body
+
+// Variables
+$backgroundColor: #0f172a;
+$padding: 16px;
+$duration: 300ms;
+
+button {
+  background-color: $backgroundColor;
+  // Calcul natif sans calc()
+  padding: $padding $padding * 2;
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: bold;
+  transition: transform $duration, background-color $duration, filter $duration;
+  transform: scale(1);
+  filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.2));
+  cursor: pointer;
+
+  // "&" sera remplacé par le selecteur parent, ici ça donnera "button:hover"
+  &:hover {
+    // Fonction d'éclaircissement des couleurs
+    background-color: lighten($backgroundColor, 20);
+    transform: scale(1.05);
+    filter: drop-shadow(0 20px 10px rgba(0, 0, 0, 0.2));
+  }
+
+  &:active {
+    transform: scale(0.95);
+    filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.2));
+  }
+
+  // Sera converti en "button span"
+  & span {
+    color: #a5b4fc;
+  }
+}
+
+// Exercice 1 : Syntaxe et Typage de Base
+
+// 1. Variables :
+let a = "ma chaîne";
+// Si j'essaie ensuite : a = false;
+// En JavaScript, cela fonctionne car le typage est dynamique. En TypeScript, cela provoque une erreur car `a` est de type string.
+// Pour que `a` accepte une chaîne ou un booléen en TypeScript :
+let a: string | boolean = "ma chaîne";
+a = false; // Ceci est maintenant accepté.

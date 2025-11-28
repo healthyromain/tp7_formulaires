@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculatrice avancée</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      input {
+        @apply border border-orange-950 rounded-lg px-2 py-1 outline-none w-16;
+      }
+      select {
+        @apply border border-orange-950 rounded-lg px-2 py-1 outline-none;
+      }
+    </style>
+  </head>
+  <body class="font-mono py-24 bg-orange-50 text-orange-950 h-screen flex flex-col justify-center items-center">
+    <div class="container mx-auto px-4">
+      <h1
+        class="text-3xl tracking-widest font-light uppercase text-center mb-8"
+      >
+        Calculatrice
+      </h1>
+      <form class="flex flex-col justify-center items-center">
+        <div class="flex items-center gap-2">
+
+          <!-- Groupe des inputs-->
+          <div class="calculator flex gap-2">
+            <input type="number" placeholder="0" />
+            <select class="operator">
+              <option value="+">+</option>
+              <option value="-">-</option>
+              <option value="/">/</option>
+              <option value="*">*</option>
+            </select>
+            <input type="number" placeholder="0" />
+          </div>
+          <span>=</span>
+
+          <!-- Affichage du résultat -->
+          <input
+            id="result"
+            type="number"
+            readonly
+            placeholder="Résultat..."
+          />
+        </div>
+        <div class="mt-4 flex gap-4">
+          <button type="submit" class="bg-orange-950 text-orange-50 rounded-lg px-6 py-3 uppercase text-sm flex-1">
+            Calculer
+          </button>
+          <button type="button" id="addOperation" class="bg-orange-950 text-orange-50 rounded-lg px-6 py-3 uppercase text-sm flex-1">
+            Ajouter une opération
+          </button>
+          <button type="button" id="removeOperation" class="bg-orange-950 text-orange-50 rounded-lg px-6 py-3 uppercase text-sm flex-1">
+            Supprimer une opération
+          </button>
+        </div>
+      </form>
+    </div>
+    <script type="text/javascript">
+      const form = document.querySelector("form");
+      const resultInput = document.getElementById("result");
+      const calculatorDiv = document.querySelector(".calculator");
+      const addOperationButton = document.getElementById("addOperation");
+      const removeOperationButton = document.getElementById("removeOperation");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        calculateResult();
+      });
+
+      addOperationButton.addEventListener("click", () => {
+        const input = document.createElement("input");
+        input.type = "number";
+        input.placeholder = "0";
+        input.className = "border border-orange-950 rounded-lg px-2 py-1 outline-none w-16";
+
+        const select = document.createElement("select");
+        select.className = "operator border border-orange-950 rounded-lg px-2 py-1 outline-none";
+        select.innerHTML = `
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="/">/</option>
+          <option value="*">*</option>
+        `;
+
+        calculatorDiv.appendChild(select);
+        calculatorDiv.appendChild(input);
+      });
+
+      removeOperationButton.addEventListener("click", () => {
+        const elements = calculatorDiv.children;
+        if (elements.length > 2) {
+          calculatorDiv.removeChild(elements[elements.length - 1]);
+          calculatorDiv.removeChild(elements[elements.length - 2]);
+        }
+      });
+
+      function calculateResult() {
+        const inputs = document.querySelectorAll(".calculator input[type='number']");
+        const operators = document.querySelectorAll(".calculator select.operator");
+
+        if (inputs.length === 0) return;
+
+        let result = parseFloat(inputs[0].value);
+        for (let i = 0; i < operators.length; i++) {
+          const operator = operators[i].value;
+          const nextNumber = parseFloat(inputs[i + 1].value);
+
+          switch (operator) {
+            case '+':
+              result += nextNumber;
+              break;
+            case '-':
+              result -= nextNumber;
+              break;
+            case '/':
+              result /= nextNumber;
+              break;
+            case '*':
+              result *= nextNumber;
+              break;
+          }
+        }
+        resultInput.value = result;
+      }
+    </script>
+  </body>
+</html>

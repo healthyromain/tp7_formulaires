@@ -33,7 +33,7 @@ export function CheckboxListField({ label, options: initialOptions, onChange }: 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <div style={{ fontWeight: 'bold', marginBottom: '4px' }}>{label}</div>
+      <div style={{ fontWeight: 'bold', marginBottom: '4px', color: '#8B4513' }}>{label}</div>
       {options.map(option => (
         <CheckboxField
           key={option.value}

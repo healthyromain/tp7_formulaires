@@ -5,6 +5,8 @@ import { Code } from '../../components/code';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+//import { Calendar } from '../../components/calendar';
+//J'ai laissé les codes pour la différence entre l'ex3 et ex4
 
 const formSchema = z.object({
     firstName: z.string().min(1, 'Le prénom est requis'),
@@ -29,6 +31,7 @@ export function Exercice4() {
     //const { register, handleSubmit } = useForm<FormData>();
     
     const [submittedValues, setSubmittedValues] = useState<FormData | null>(null);
+    //const [date, setDate] = React.useState<Date | undefined>(new Date())
 
     console.log('register', register('firstName'));
 
@@ -36,6 +39,7 @@ export function Exercice4() {
         console.log(data);
         setSubmittedValues(data);
     };
+    
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '600px', margin: '0 auto' }}>
@@ -70,6 +74,17 @@ export function Exercice4() {
                     {...register('password')}
                     //{...register('password', { required: true })}
                 />
+                
+                {/* <div>
+                    <label style={{ fontWeight: 'bold', marginBottom: '8px', display: 'block' }}>DATE DE NAISSANCE</label>
+                    <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        className="rounded-lg border"
+                    />
+                </div>*/}
+                
                 <button
                     type="submit"
                     style={{
